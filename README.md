@@ -1,6 +1,6 @@
 # DG Distribution website
 
-Static site for **dgdistribution.ca**, hosted for free on GitHub Pages.
+Static site for **dgcloseouts.com** (dgdistribution.ca forwards here), hosted for free on GitHub Pages.
 
 - `index.html`: page content (services, brands, story, contact)
 - `styles.css`: design
