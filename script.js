@@ -110,9 +110,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const { fields, subject, thanks } = req;
       submit.disabled = true;
       submit.textContent = 'Sending…';
+      // Don't leave the visitor on "Sending…" if FormSubmit is slow or down: give up after 15 seconds
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
       try {
         const res = await fetch(FORM_ENDPOINT, {
           method: 'POST',
+          signal: ctrl.signal,
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ ...fields, _subject: subject, _replyto: d.email, _template: 'table', _captcha: 'false' }),
         });
@@ -131,6 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
         show('We couldn’t send the form just now — opening your email app instead.', 'err');
         window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       } finally {
+        clearTimeout(timer);
         submit.disabled = false;
         submit.textContent = label;
       }
