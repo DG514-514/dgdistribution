@@ -187,6 +187,8 @@ h2 em { display: block; }
 .steps span { color: var(--muted); font-size: .95rem; line-height: 1.6; }
 .path-dark .steps span { color: #a9a6a0; }
 .path .btn { align-self: flex-start; }
+.path-login { margin: -6px 0 0; font-size: .9rem; color: var(--muted); }
+.path-login a { color: var(--ink); }
 
 /* Brands in two groups */
 .brand-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
