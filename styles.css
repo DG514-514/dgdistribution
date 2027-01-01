@@ -136,3 +136,28 @@ h3 { font-size: 1.5rem; }
   .why { grid-template-columns: 1fr; }
   .brands { columns: 2; }
 }
+
+/* Our specialty: direct sourcing */
+.spec-lead { color: var(--ink); font-size: 1.15rem; max-width: 760px; margin: 0 0 32px; }
+.spec-lead strong { font-weight: 600; color: var(--black); }
+.chain { display: grid; gap: 14px; margin: 0 0 28px; }
+.chain-row { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 18px; padding: 18px 22px; border: 1px solid var(--line); background: #fff; }
+.chain-label { font-size: .74rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #8a857c; }
+.chain ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; row-gap: 10px; }
+.chain li { position: relative; padding: 7px 14px; border: 1px solid var(--line); font-size: .92rem; white-space: nowrap; }
+.chain li + li { margin-left: 34px; }
+.chain li + li::before { content: '\2192'; position: absolute; left: -25px; top: 50%; transform: translateY(-50%); color: #b9b3a8; }
+.chain-typical li { color: #8a857c; }
+.chain-dg { background: var(--black); border-color: var(--black); }
+.chain-dg .chain-label { color: var(--gold); }
+.chain-dg li { color: #fff; border-color: var(--gold); font-weight: 600; }
+.chain-dg li + li::before { color: var(--gold); }
+.chain-dg li:last-child { background: var(--gold); color: var(--black); }
+.spec-cta { margin: 28px 0 0; }
+@media (max-width: 760px) {
+  .chain-row { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
+  .spec-lead { font-size: 1.05rem; }
+  .chain ol { flex-direction: column; align-items: flex-start; row-gap: 0; }
+  .chain li + li { margin: 30px 0 0; }
+  .chain li + li::before { content: '\2193'; left: 16px; top: -24px; transform: none; }
+}
